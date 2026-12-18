@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "healthindicator",
+  "version": "${version}",
+  "name": "Health Indicator",
+  "description": "Sets entity interaction range to 4 blocks.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.healthindicator.HealthIndicator"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
