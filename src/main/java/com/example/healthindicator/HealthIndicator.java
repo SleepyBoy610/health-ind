@@ -3,9 +3,9 @@ package com.example.healthindicator;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.entity.attribute.EntityAttributeInstance;
-import net.minecraft.entity.attribute.EntityAttributes;
-import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public class HealthIndicator implements ModInitializer {
     public static final String MOD_ID = "healthindicator";
@@ -19,8 +19,8 @@ public class HealthIndicator implements ModInitializer {
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> applyRange(newPlayer));
     }
 
-    private static void applyRange(ServerPlayerEntity player) {
-        EntityAttributeInstance entity = player.getAttributeInstance(EntityAttributes.ENTITY_INTERACTION_RANGE);
-        if (entity != null) entity.setBaseValue(ENTITY_RANGE);
+    private static void applyRange(ServerPlayer player) {
+        AttributeInstance range = player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
+        if (range != null) range.setBaseValue(ENTITY_RANGE);
     }
 }
